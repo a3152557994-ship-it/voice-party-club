@@ -19,9 +19,8 @@ test('sha256HexPure matches Node native crypto SHA-256 exactly', () => {
   }
 });
 
-test('verifyLicenseCode accepts owner code & generated stock codes, rejects forged codes', () => {
-  assert.equal(verifyLicenseCode('vp988889999').ok, true);
-  assert.equal(verifyLicenseCode('VP9-8888-9999').ok, true);
+test('verifyLicenseCode accepts generated stock codes and rejects weak/forged codes', () => {
+  assert.equal(verifyLicenseCode('VP9-8888-9999').ok, false);
   assert.equal(verifyLicenseCode('VP9-0000-0000').ok, false);
   assert.equal(verifyLicenseCode('INVALID').ok, false);
 
@@ -29,6 +28,7 @@ test('verifyLicenseCode accepts owner code & generated stock codes, rejects forg
   const firstRealCode = stockRaw.split('\n').find((line) => line.startsWith('VP9-'));
   assert.ok(firstRealCode, 'should have stock code');
   assert.equal(verifyLicenseCode(firstRealCode).ok, true);
+  assert.equal(verifyLicenseCode(firstRealCode.toLowerCase().replace(/-/g, '')).ok, true);
 });
 
 test('computeVolumeDb maps silence to 30dB and loud wave to >80dB', () => {

@@ -160,19 +160,13 @@ function calibrateNoiseFloor() {
 // 权限与 VIP 界面刷新
 function syncVipUi() {
   const vipBtn = document.getElementById('openPaywallBtn');
-  const ownerStatus = document.getElementById('ownerStatusText');
-  const ownerToggle = document.getElementById('ownerToggleBtn');
 
   if (state.isVip) {
     vipBtn.textContent = '👑 已解锁微醺满血版';
     vipBtn.classList.add('unlocked');
-    ownerStatus.textContent = '👑 老板预览栏：当前为【已付费满血VIP】视角';
-    ownerToggle.textContent = '切回免费访客视角';
   } else {
     vipBtn.textContent = '🔒 解锁微醺全套';
     vipBtn.classList.remove('unlocked');
-    ownerStatus.textContent = '👀 老板预览栏：当前为【普通免费访客】视角';
-    ownerToggle.textContent = '一键切换满血VIP';
   }
 
   document.querySelector('[data-bombtier="pro"]').textContent = state.isVip ? '💀 社死修罗场' : '💀 社死修罗场 🔒';
@@ -678,16 +672,6 @@ function mainLoop() {
 
 // ---------------- 事件绑定初始化 ----------------
 function initEvents() {
-  // 老板预览切换栏（支持 ?clean=1 隐藏老板栏直接对外发布）
-  if (new URLSearchParams(window.location.search).get('clean') === '1') {
-    document.getElementById('ownerBar').style.display = 'none';
-  }
-  document.getElementById('ownerToggleBtn').addEventListener('click', () => {
-    state.isVip = !state.isVip;
-    localStorage.setItem(STORAGE_VIP_KEY, state.isVip ? '1' : '0');
-    syncVipUi();
-  });
-
   document.getElementById('openPaywallBtn').addEventListener('click', openPaywall);
   document.getElementById('closePaywallBtn').addEventListener('click', closePaywall);
   document.getElementById('paywallModal').addEventListener('click', (e) => {

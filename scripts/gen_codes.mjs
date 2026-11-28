@@ -27,10 +27,10 @@ fs.mkdirSync(path.join(rootDir, 'docs'), { recursive: true });
 fs.mkdirSync(path.join(rootDir, 'release'), { recursive: true });
 fs.mkdirSync(path.join(rootDir, 'tests'), { recursive: true });
 
-// 固定一枚老板专属永久体验码 + 200 枚闲鱼自动发货唯一卡密
-const codes = ['VP9-8888-9999'];
-const seen = new Set(codes);
-while (codes.length < 201) {
+// 生成 200 枚纯随机高熵闲鱼自动发货唯一卡密（无任何弱口令测试码防猜解白嫖）
+const codes = [];
+const seen = new Set();
+while (codes.length < 200) {
   const c = makeCode(codes.length);
   if (!seen.has(c)) {
     seen.add(c);
@@ -49,8 +49,8 @@ fs.writeFileSync(path.join(rootDir, 'docs', 'license-hashes.js'), hashesModule, 
 
 const xianyuStock = [
   '# 声控局（聚会憋笑炸弹 × 情侣心跳棋盘）闲鱼自动发货卡密库（共 200 枚）',
-  '# 老板自测万能码：VP9-8888-9999',
-  '# 以下每行 1 枚，可直接粘贴至闲鱼自动发货/阿奇索题库（售出即核销）：',
+  `# 第 1 枚留作老板本人自测专用码：${codes[0]}`,
+  '# 以下第 2~200 枚（共 199 枚）可直接粘贴至闲鱼自动发货题库（每行 1 枚）：',
   ...codes.slice(1)
 ].join('\n') + '\n';
 
