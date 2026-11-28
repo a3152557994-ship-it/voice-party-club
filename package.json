@@ -1,0 +1,10 @@
+{
+  "name": "voice-party-club",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen-codes": "node scripts/gen_codes.mjs",
+    "test": "node --test tests/core.test.mjs"
+  }
+}

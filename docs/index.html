@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>声控局 · 憋笑炸弹与情侣心动棋盘</title>
+  <meta name="description" content="免下载手机同屏声控整活神器：损友聚会憋笑分贝炸弹、猛男夹子音过桥、双人声纹CP鉴定海报、悄悄话心跳飞行棋。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 老板专属自测切换栏（方便一眼对比免费买家视角 vs 解锁后满血视角） -->
+    <div class="owner-bar" id="ownerBar">
+      <span id="ownerStatusText">👀 老板预览栏：当前为【普通免费访客】视角</span>
+      <button type="button" id="ownerToggleBtn">一键切换满血VIP</button>
+    </div>
+
+    <header class="hero-header">
+      <div>
+        <h1 class="brand-title">🎙️ <span class="brand-grad">声控局 VoiceClub</span></h1>
+        <p class="brand-sub">一部手机同屏玩 · 损友破音社死 × 男女微醺破冰</p>
+      </div>
+      <button type="button" class="vip-badge-btn" id="openPaywallBtn">🔒 解锁微醺全套</button>
+    </header>
+
+    <!-- 实时麦克风声学雷达 + 无麦触控试玩器 -->
+    <section class="mic-hud" aria-label="实时声控监测">
+      <div class="mic-top-row">
+        <div class="mic-status-pill">
+          <span class="dot sim" id="micDot"></span>
+          <span id="micStatusLabel">待开启麦克风（支持触控模拟发声）</span>
+        </div>
+        <div class="mic-actions">
+          <button type="button" class="mini-btn active" id="enableMicBtn">🎙️ 开启真麦</button>
+          <button type="button" class="mini-btn" id="calibrateBtn" title="自动适应当前房间底噪">校准底噪</button>
+          <button type="button" class="mini-btn" id="toggleSimBtn">👆 模拟试玩</button>
+        </div>
+      </div>
+
+      <div class="meter-grid">
+        <div class="meter-box">
+          <div class="meter-label">
+            <span>实时音量 (底噪 <em id="floorDbText">38</em>dB)</span>
+            <strong id="liveDbText">35 dB</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="dbMeterFill"></div>
+          </div>
+        </div>
+        <div class="meter-box">
+          <div class="meter-label">
+            <span>实时音高 (<em id="voiceTypeTag">待发声</em>)</span>
+            <strong id="livePitchText">-- Hz</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="pitchMeterFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 无麦克风/静音环境一键模拟试玩抽屉 -->
+      <div class="sim-drawer show" id="simDrawer">
+        <div class="sim-row">
+          <span>模拟音量</span>
+          <input type="range" id="simDbSlider" min="32" max="96" value="36" />
+          <span>模拟音高</span>
+          <input type="range" id="simPitchSlider" min="110" max="520" value="180" />
+        </div>
+        <div class="sim-quick-btns">
+          <button type="button" class="mini-btn" data-preset="quiet">🤫 憋气静音</button>
+          <button type="button" class="mini-btn" data-preset="whisper">💓 温柔耳语(46dB)</button>
+          <button type="button" class="mini-btn" data-preset="laugh">😂 噗嗤笑喷(78dB)</button>
+          <button type="button" class="mini-btn" data-preset="falsetto">🦩 猛男夹子音(360Hz)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心声控结合玩法切换 -->
+    <nav class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" data-mode="bomb">
+        <span class="tab-icon">💣</span>
+        <span class="tab-name">憋笑炸弹</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="bridge">
+        <span class="tab-icon">🦩</span>
+        <span class="tab-name">夹子音桥</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="cp">
+        <span class="tab-icon">💓</span>
+        <span class="tab-name">声纹脱单</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="board">
+        <span class="tab-icon">🎲</span>
+        <span class="tab-name">心跳棋盘</span>
+      </button>
+    </nav>
+
+    <!-- 玩法 1：憋笑分贝炸弹（朋友聚会出洋相） -->
+    <section class="mode-panel active" id="panel-bomb">
+      <div class="panel-head">
+        <h2>💣 损友憋笑分贝炸弹</h2>
+        <div class="tier-pills">
+          <button type="button" class="tier-pill active" data-bombtier="free">🌱 破冰局(免费)</button>
+          <button type="button" class="tier-pill" data-bombtier="pro">💀 社死修罗场 🔒</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-tag" id="bombTag">眼神暴击</span>
+        <p class="prompt-text" id="bombTaskText"></p>
+      </div>
+
+      <div class="bomb-stage">
+        <div class="bomb-orb" id="bombOrb">
+          <span class="bomb-emoji" id="bombEmoji">💣</span>
+          <span class="bomb-timer" id="bombTimerText">12.0s</span>
+        </div>
+        <div class="threshold-row">
+          <span>引爆红线：<strong id="bombThresholdLabel">62 dB</strong></span>
+          <input type="range" id="bombThresholdSlider" min="50" max="86" value="62" />
+        </div>
+      </div>
+
+      <div class="punish-banner" id="bombPunishBanner"></div>
+
+      <div class="btn-row">
+        <button type="button" class="secondary-btn" id="nextBombCardBtn">换一题</button>
+        <button type="button" class="primary-btn" id="armBombBtn">🔥 点燃引信 (谁笑炸谁)</button>
+      </div>
+    </section>
+
+    <!-- 玩法 2：猛男夹子音过桥（音高反差整活） -->
+    <section class="mode-panel" id="panel-bridge">
+      <div class="panel-head">
+        <h2>🦩 猛男夹子音浮空桥</h2>
+        <div class="tier-pills">
+          <button type="button" class="tier-pill active" data-pitchgoal="260">🕺 男生夹子档(&gt;260Hz)</button>
+          <button type="button" class="tier-pill" data-pitchgoal="350">💃 高甜海豚档(&gt;350Hz)</button>
+        </div>
+      </div>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--text-sub);">
+        规则：粗嗓子大喊没用！必须捏着嗓子发出高频<strong>「夹子音/假音」</strong>让小鸟浮空飞过断崖，笑场掉坑当场念羞耻台词！
+      </p>
+
+      <div class="bridge-canvas-wrap">
+        <canvas id="bridgeCanvas" width="440" height="230"></canvas>
+      </div>
+
+      <div class="punish-banner" id="bridgePunishBanner"></div>
+
+      <div class="btn-row">
+        <button type="button" class="secondary-btn" id="holdFalsettoSimBtn">按住模拟夹子音</button>
+        <button type="button" class="primary-btn" id="startBridgeBtn">🚀 开始夹子音闯关</button>
+      </div>
+    </section>
+
+    <!-- 玩法 3：双人声纹默契鉴定（找男女朋友/相亲暧昧破冰 + 生成小红书海报） -->
+    <section class="mode-panel" id="panel-cp">
+      <div class="panel-head">
+        <h2>💓 双人声纹心动鉴定书</h2>
+        <button type="button" class="mini-btn" id="switchScriptBtn">换一句台词</button>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-tag" id="cpSceneTag">初见破冰暗号</span>
+        <p class="prompt-text" style="font-size:14px;margin-bottom:6px;">🔴 红方念：<span id="cpLineA"></span></p>
+        <p class="prompt-text" style="font-size:14px;color:#8ceeff;">🔵 蓝方接：<span id="cpLineB"></span></p>
+      </div>
+
+      <div class="rec-pair">
+        <div class="rec-card" id="recCardA">
+          <div class="rec-role" style="color:#ff5ca8;">🔴 红方声纹采样</div>
+          <div class="rec-stat" id="recStatA">尚未采样 (需 2.5 秒)</div>
+          <button type="button" class="secondary-btn" id="recBtnA">🎙️ 点此录 2.5 秒</button>
+        </div>
+        <div class="rec-card" id="recCardB">
+          <div class="rec-role" style="color:#4ddbff;">🔵 蓝方声纹采样</div>
+          <div class="rec-stat" id="recStatB">尚未采样 (需 2.5 秒)</div>
+          <button type="button" class="secondary-btn" id="recBtnB">🎙️ 点此录 2.5 秒</button>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="analyzeCpBtn">✨ 生成双人声纹共鸣报告 &amp; 海报</button>
+
+      <div class="cp-result-box" id="cpResultBox">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:13px;color:var(--text-sub);">声线契合指数</span>
+          <span class="cp-score-big" id="cpScoreText">95.2%</span>
+        </div>
+        <div style="font-size:15px;font-weight:800;margin:6px 0;" id="cpTitleText"></div>
+        <div style="font-size:12px;color:#ffd6ec;margin-bottom:8px;" id="cpTagsText"></div>
+        <div style="font-size:13px;line-height:1.5;background:rgba(0,0,0,0.32);padding:10px;border-radius:10px;" id="cpIcebreakerText"></div>
+        <img id="cpPosterImg" class="poster-preview" alt="双人声纹共鸣鉴定书海报" />
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <a id="downloadPosterLink" class="secondary-btn" style="text-align:center;text-decoration:none;display:block;" download="声控局-双人声纹鉴定书.png">📥 保存高清小红书海报</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 玩法 4：悄悄话心跳飞行棋（双人同屏微醺升温主力变现） -->
+    <section class="mode-panel" id="panel-board">
+      <div class="panel-head">
+        <h2>🎲 悄悄话心跳飞行棋</h2>
+        <div class="tier-pills">
+          <button type="button" class="tier-pill active" data-boardtier="free">🌱 初识破冰</button>
+          <button type="button" class="tier-pill" data-boardtier="tipsy">🍷 微醺拉扯 🔒</button>
+          <button type="button" class="tier-pill" data-boardtier="hot">🔥 热恋心跳 🔒</button>
+        </div>
+      </div>
+
+      <div class="board-grid" id="boardGrid">
+        <div class="board-center">
+          <div class="turn-indicator" id="boardTurnText">🔴 红方回合</div>
+          <div style="font-size:12px;color:var(--text-sub);line-height:1.4;" id="boardCenterHint">
+            对着手机<strong>吹一口气 / 喊一声</strong>掷出声控骰子（轻声走1-2步，大声冲5-6步）
+          </div>
+          <div class="whisper-meter" id="whisperMeter">
+            <div class="whisper-fill" id="whisperFill"></div>
+          </div>
+          <button type="button" class="primary-btn" id="voiceRollBtn" style="margin-top:8px;padding:9px 12px;font-size:13px;">
+            🎙️ 发声 1.2 秒掷骰子
+          </button>
+        </div>
+      </div>
+
+      <div class="punish-banner show" id="boardEventBanner">
+        ✨ 欢迎来到声控心跳棋盘！双方轮流用声音控骰子，踩中「🤫耳语格」必须凑近手机说温柔悄悄话才能过关哦~
+      </div>
+
+      <div class="custom-box">
+        <input type="text" id="customCardInput" placeholder="✨ 添加你们的专属惩罚/心愿（如：输家请喝奶茶）" />
+        <button type="button" class="secondary-btn" id="addCustomCardBtn" style="padding:9px;">➕ 塞进当前棋盘题库 (VIP特权)</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 微醺冲动消费付费墙 + 闲鱼卡密秒核销 -->
+  <div class="modal-backdrop" id="paywallModal" role="dialog" aria-modal="true">
+    <div class="paywall-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="paywall-title">🍷 解锁声控局 · 微醺满血版</h3>
+        <button type="button" class="mini-btn" id="closePaywallBtn">✕ 关闭</button>
+      </div>
+      <p style="margin:4px 0 0;font-size:12px;color:var(--text-sub);">气氛正到位，别让免费基础题扫兴！一次解锁永久畅玩：</p>
+      <div class="price-anchor">
+        <span class="price-now">¥9.9</span>
+        <span class="price-old">原价 ¥29.9</span>
+        <span style="font-size:12px;color:var(--green);font-weight:700;">一杯奶茶钱 · 永久免广告买断</span>
+      </div>
+      <ul class="perk-list">
+        <li>✅ 解锁 <strong>🍷微醺暧昧局 + 🔥热恋心跳局</strong> 全套升温棋盘卡</li>
+        <li>✅ 解锁 <strong>💀损友社死修罗场</strong> 高能憋笑炸弹题库</li>
+        <li>✅ 解锁 <strong>自定义专属心愿/惩罚卡</strong> 塞入棋盘（百发百中）</li>
+        <li>✅ 解锁 <strong>👑黑金高定版</strong> 双人声纹鉴定书海报边框</li>
+      </ul>
+      <input type="text" class="code-input" id="licenseInput" placeholder="输入闲鱼自动发货卡密 VP9-XXXX-XXXX" />
+      <div class="code-msg" id="licenseMsg">💡 老板测试提示：可点页面最上方「一键切换满血VIP」或输入测试码 VP9-8888-9999</div>
+      <button type="button" class="primary-btn" id="verifyCodeBtn">🔓 立即激活永久满血版</button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
